@@ -1,4 +1,4 @@
 # Both lilac products use the legacy loader with the 4.4 kernel.
 # The loader checks the live kernel and validates actual BPF objects.
-on early-init && property:ro.product.device=lilac && property:ro.bpf.kver_override=4.9.0
+on early-init && property:ro.product.device=lilac && property:ro.bpf.kver_override=4.14.0
     setprop ro.lilac.legacy_bpf_compat true
