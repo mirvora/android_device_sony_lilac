@@ -65,7 +65,7 @@ PRODUCT_PACKAGES += android.hardware.health-service.lilac
 PRODUCT_SYSTEM_PROPERTIES += debug.c2.use_dmabufheaps=1
 
 # Android 17 updater clients use their own versioned feeds and select a feed per model.
-lilac_ota_file := $(if $(filter lineage_lilac_dcm,$(TARGET_PRODUCT)),lilac_dcm,lilac)$(if $(filter true,$(WITH_KSU)),_ksu).json
+lilac_ota_file := $(if $(filter lineage_lilac_dcm,$(TARGET_PRODUCT)),lilac_dcm,lilac).json
 lilac_ota_base := https://justinlin099.github.io/Justin-Android-Release/ota
 ifneq ($(wildcard vendor/lineage/config/evolution.mk),)
 PRODUCT_SYSTEM_PROPERTIES += evolution.updater.uri=$(lilac_ota_base)/Evo/a17/$(lilac_ota_file)
@@ -81,9 +81,3 @@ PRODUCT_VENDOR_PROPERTIES += vendor.vidc.dec.dither_linear=true
 #    PRIVATE_BUILD_DESC="G8441-user 9 47.2.A.11.228 3311891731 release-keys"
 
 BUILD_FINGERPRINT := Sony/G8441/G8441:9/47.2.A.11.228/3311891731:user/release-keys
-
-# Change build version according to KSU or non-KSU build
-ifeq ($(WITH_KSU),true)
-	LINEAGE_VERSION_APPEND := -KSU
-endif
-
