@@ -2,6 +2,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
+# Suffix the LineageOS version with the local build identity.
+LINEAGE_BUILD := lilac-mirvora
+
 # Pick the lilac effect bundle before inheriting the common vendor configuration.
 PRODUCT_COPY_FILES += device/sony/lilac/audiofx/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
 
