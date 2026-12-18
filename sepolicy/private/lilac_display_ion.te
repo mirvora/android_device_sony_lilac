@@ -5,6 +5,7 @@ allow {
     hal_graphics_composer
     mediaswcodec
     platform_app
+    platform_app_36
     priv_app
     surfaceflinger
     system_app
