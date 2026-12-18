@@ -3,7 +3,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
 # Suffix the LineageOS version with the local build identity.
+ifeq ($(WITH_GMS),true)
+LINEAGE_BUILD := lilac-gapps-mirvora
+else
 LINEAGE_BUILD := lilac-mirvora
+endif
 
 # Pick the lilac effect bundle before inheriting the common vendor configuration.
 PRODUCT_COPY_FILES += device/sony/lilac/audiofx/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
@@ -25,6 +29,9 @@ TARGET_BOOTANIMATION_HALF_RES := true
 # The optional Pixel wallpaper bundles exceed lilac's system image budget.
 TARGET_INCLUDE_LIVE_WALLPAPERS ?= false
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+ifeq ($(WITH_GMS),true)
+$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
+endif
 
 ## Device identifier. This must come after all inclusions
 PRODUCT_NAME := lineage_lilac
@@ -64,14 +71,11 @@ PRODUCT_PACKAGES += android.hardware.health-service.lilac
 # Codec2 uses the standard system heap for linear buffers on the 4.4 kernel.
 PRODUCT_SYSTEM_PROPERTIES += debug.c2.use_dmabufheaps=1
 
-# Android 17 updater clients use their own versioned feeds and select a feed per model.
-lilac_ota_file := $(if $(filter lineage_lilac_dcm,$(TARGET_PRODUCT)),lilac_dcm,lilac).json
-lilac_ota_base := https://justinlin099.github.io/Justin-Android-Release/ota
-ifneq ($(wildcard vendor/lineage/config/evolution.mk),)
-PRODUCT_SYSTEM_PROPERTIES += evolution.updater.uri=$(lilac_ota_base)/Evo/a17/$(lilac_ota_file)
-else
-PRODUCT_SYSTEM_PROPERTIES += lineage.updater.uri=$(lilac_ota_base)/LineageOS/a17/$(lilac_ota_file)
-endif
+# Point LineageOS Updater at the matching variant feed in mirvora/lineageos-lilac-releases.
+lilac_ota_variant := $(if $(filter true,$(WITH_GMS)),lilac-gapps,lilac)
+lilac_ota_file := $(if $(filter lineage_lilac_dcm,$(TARGET_PRODUCT)),$(lilac_ota_variant)_dcm,$(lilac_ota_variant)).json
+lilac_ota_base := https://raw.githubusercontent.com/mirvora/lineageos-lilac-releases/main
+PRODUCT_SYSTEM_PROPERTIES += lineage.updater.uri=$(lilac_ota_base)/$(lilac_ota_file)
 
 # Keep CPU-readable Main10 HEVC output in the requested linear format.
 PRODUCT_VENDOR_PROPERTIES += vendor.vidc.dec.dither_linear=true
