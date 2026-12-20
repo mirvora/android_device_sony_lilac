@@ -86,7 +86,10 @@ PRODUCT_COPY_FILES += \
 
 ### POWER
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/config/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+    $(DEVICE_PATH)/config/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
+    $(DEVICE_PATH)/config/power/powerhint-battery.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint-battery.json \
+    $(DEVICE_PATH)/config/power/powerhint-balanced.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint-balanced.json \
+    $(DEVICE_PATH)/config/power/powerhint-performance.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint-performance.json
 
 ifneq ($(filter lineage_lilac lineage_lilac_dcm,$(TARGET_PRODUCT)),)
 PRODUCT_COPY_FILES += \

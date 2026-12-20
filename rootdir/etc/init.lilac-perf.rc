@@ -1,0 +1,20 @@
+#
+# CPU / GPU performance profile selection for lilac.
+#
+# XperiaParts writes persist.sys.perf_profile (battery|balanced|performance).
+# init maps that choice to the corresponding powerhint JSON in /vendor/etc and
+# restarts vendor.power-hal-aidl so libperfmgr remains the single writer of
+# cpufreq and kgsl nodes.
+#
+
+on property:persist.sys.perf_profile=battery
+    setprop vendor.powerhal.config powerhint-battery.json
+    restart vendor.power-hal-aidl
+
+on property:persist.sys.perf_profile=balanced
+    setprop vendor.powerhal.config powerhint-balanced.json
+    restart vendor.power-hal-aidl
+
+on property:persist.sys.perf_profile=performance
+    setprop vendor.powerhal.config powerhint-performance.json
+    restart vendor.power-hal-aidl
