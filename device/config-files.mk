@@ -75,12 +75,22 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/config/modem/611/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/611/modem.conf \
     $(DEVICE_PATH)/config/modem/640/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/640/modem.conf \
     $(DEVICE_PATH)/config/modem/901/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/901/modem.conf \
+    $(DEVICE_PATH)/config/modem/902/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/902/modem.conf \
     $(DEVICE_PATH)/config/modem/903/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/903/modem.conf \
+    $(DEVICE_PATH)/config/modem/904/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/904/modem.conf \
+    $(DEVICE_PATH)/config/modem/905/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/905/modem.conf \
     $(DEVICE_PATH)/config/modem/906/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/906/modem.conf \
+    $(DEVICE_PATH)/config/modem/907/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/907/modem.conf \
+    $(DEVICE_PATH)/config/modem/908/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/908/modem.conf \
     $(DEVICE_PATH)/config/modem/909/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/909/modem.conf \
     $(DEVICE_PATH)/config/modem/910/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/910/modem.conf \
     $(DEVICE_PATH)/config/modem/911/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/911/modem.conf \
+    $(DEVICE_PATH)/config/modem/912/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/912/modem.conf \
+    $(DEVICE_PATH)/config/modem/913/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/913/modem.conf \
+    $(DEVICE_PATH)/config/modem/914/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/914/modem.conf \
     $(DEVICE_PATH)/config/modem/915/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/915/modem.conf \
+    $(DEVICE_PATH)/config/modem/916/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/916/modem.conf \
+    $(DEVICE_PATH)/config/modem/918/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/918/modem.conf \
     $(DEVICE_PATH)/config/modem/928/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/928/modem.conf \
     $(DEVICE_PATH)/config/modem/929/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/929/modem.conf
 
