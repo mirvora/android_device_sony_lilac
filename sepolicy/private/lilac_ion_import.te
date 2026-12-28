@@ -2,15 +2,19 @@ type lilac_ion_import_device, dev_type;
 
 # The kernel endpoint validates existing dma-buf fds and accepts only
 # import/free/sync and MSM cache-maintenance ioctls.
-allow {
+# Exclude tightly sandboxed app domains that must not access ION nodes.
+define(`lilac_ion_import_clients', `{
     appdomain
     cameraserver
     mediaserver
     shell
-} lilac_ion_import_device:chr_file { getattr open read ioctl };
-allowxperm {
-    appdomain
-    cameraserver
-    mediaserver
-    shell
-} lilac_ion_import_device:chr_file ioctl { 0x4901 0x4905 0x4906 0x4907 };
+    -isolated_app_all
+    -sdk_sandbox_all
+    -ephemeral_app
+    -pcc_component
+}')
+
+allow lilac_ion_import_clients lilac_ion_import_device:chr_file { getattr open read ioctl };
+allowxperm lilac_ion_import_clients lilac_ion_import_device:chr_file ioctl { 0x4901 0x4905 0x4906 0x4907 };
+neverallow { isolated_app_all sdk_sandbox_all ephemeral_app pcc_component } lilac_ion_import_device:chr_file { open read ioctl };
+undefine(`lilac_ion_import_clients')
