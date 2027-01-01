@@ -1,2 +1,3 @@
 ro.lilac.legacy_bpf_compat u:object_r:lilac_bpf_compat_prop:s0 exact bool
 ro.bpf.kver_override u:object_r:lilac_bpf_kver_prop:s0 exact string
+ro.charger_mode_autoboot u:object_r:charger_config_prop:s0 exact bool
